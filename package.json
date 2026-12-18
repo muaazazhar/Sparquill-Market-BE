@@ -1,8 +1,8 @@
 {
-  "name": "novastore-be",
+  "name": "sparquill-market-be",
   "version": "0.0.1",
-  "description": "NovaStore — NestJS API for the Novalith Labs mobile storefront",
-  "author": "Novalith Labs",
+  "description": "Sparquill Market API",
+  "author": "Sparquill",
   "private": true,
   "license": "UNLICENSED",
   "scripts": {

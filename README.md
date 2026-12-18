@@ -1,6 +1,6 @@
-# NovaStore Backend
+# Sparquill Market Backend
 
-NestJS API for **NovaStore**, the Novalith Labs mobile-first storefront.
+NestJS API for **Sparquill Market**, the Sparquill mobile-first storefront.
 
 ## Stack
 
@@ -36,7 +36,7 @@ npm install
 
 ### 3. Database
 
-Default database name is `store_db` (product name is NovaStore; DB name stays `store_db` for Docker Compose compatibility).
+Default database name is `store_db` (product name is Sparquill Market; DB name stays `store_db` for Docker Compose compatibility).
 
 Start Postgres with Compose:
 
@@ -137,4 +137,4 @@ src/
 
 ## License
 
-UNLICENSED (private Novalith Labs project)
+UNLICENSED (private Sparquill project)

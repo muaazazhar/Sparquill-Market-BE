@@ -44,7 +44,7 @@ async function bootstrap() {
   const prefixPath = apiPrefix ? `/${apiPrefix}` : '';
   const displayHost = host === '0.0.0.0' ? 'localhost' : host;
   const publicBase = getConfiguredPublicBaseUrl();
-  logger.log(`NovaStore backend running at http://${displayHost}:${port}${prefixPath}`);
+  logger.log(`Sparquill Market backend running at http://${displayHost}:${port}${prefixPath}`);
   if (publicBase) {
     logger.log(`Public asset base URL: ${publicBase}`);
   }

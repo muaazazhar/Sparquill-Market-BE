@@ -17,9 +17,9 @@ export class EmailService {
   private transporter: nodemailer.Transporter | null = null;
 
   async sendVerificationEmail(to: string, code: string): Promise<void> {
-    const appName = process.env.APP_NAME?.trim() || 'NovaStore';
+    const appName = process.env.APP_NAME?.trim() || 'Sparquill Market';
     const supportEmail =
-      process.env.MAIL_SUPPORT_EMAIL?.trim() || 'support@novastore.app';
+      process.env.MAIL_SUPPORT_EMAIL?.trim() || 'admin@sparquill.com';
     const expiryMinutes = Number(
       process.env.EMAIL_VERIFICATION_TOKEN_EXPIRY_MINUTES ?? 15,
     );
@@ -32,9 +32,9 @@ export class EmailService {
   }
 
   async sendPasswordResetEmail(to: string, code: string): Promise<void> {
-    const appName = process.env.APP_NAME?.trim() || 'NovaStore';
+    const appName = process.env.APP_NAME?.trim() || 'Sparquill Market';
     const supportEmail =
-      process.env.MAIL_SUPPORT_EMAIL?.trim() || 'support@novastore.app';
+      process.env.MAIL_SUPPORT_EMAIL?.trim() || 'admin@sparquill.com';
     const expiryMinutes = Number(
       process.env.PASSWORD_RESET_EXPIRY_MINUTES ?? 15,
     );
@@ -84,7 +84,7 @@ export class EmailService {
     const fromEmail =
       process.env.SMTP_FROM?.trim() ||
       process.env.BREVO_SENDER_EMAIL?.trim() ||
-      'noreply@novastore.app';
+      'noreply@sparquill.com';
 
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), SMTP_TIMEOUT_MS);
@@ -139,7 +139,7 @@ export class EmailService {
     const from =
       process.env.SMTP_FROM?.trim() ||
       process.env.SMTP_USER?.trim() ||
-      'noreply@novastore.app';
+      'noreply@sparquill.com';
 
     const mail = {
       from: `"${appName}" <${from}>`,
