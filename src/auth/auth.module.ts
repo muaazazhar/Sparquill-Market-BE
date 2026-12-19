@@ -5,12 +5,19 @@ import { UsersModule } from '../users/users.module';
 import { AuthController } from './auth.controller';
 import { AuthService } from './auth.service';
 
+// Fail closed: a missing secret must stop the app, not fall back to a public
+// value that would let anyone forge admin tokens.
+const jwtSecret = process.env.JWT_SECRET;
+if (!jwtSecret) {
+  throw new Error('JWT_SECRET environment variable is required');
+}
+
 @Module({
   imports: [
     UsersModule,
     EmailModule,
     JwtModule.register({
-      secret: process.env.JWT_SECRET ?? 'super-secret-key',
+      secret: jwtSecret,
       signOptions: { expiresIn: '24h' },
     }),
   ],

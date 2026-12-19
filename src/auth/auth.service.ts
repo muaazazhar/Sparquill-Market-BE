@@ -193,8 +193,13 @@ export class AuthService {
     if (!user) {
       throw new BadRequestException('Invalid verification request');
     }
+    // Never issue a session here without checking the code. Returning an auth
+    // response for an already-verified user let anyone log in as that account
+    // (admin included) with only their email and any code value.
     if (user.isVerified) {
-      return this.buildAuthResponse(user);
+      throw new BadRequestException(
+        'Email is already verified. Please log in.',
+      );
     }
 
     if (
